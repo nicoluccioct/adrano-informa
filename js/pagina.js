@@ -75,6 +75,15 @@
   $('turList').innerHTML = D.luoghi.map(([n, t, ico]) => `<div class="shop"><span class="ico"><svg aria-hidden="true"><use href="#i-${ico}"/></svg></span><h3>${esc(n)}</h3><p>${esc(t)}</p></div>`).join('');
   $('scuList').innerHTML = D.scuole.map(([n, a]) => `<div class="row"><div><b>${esc(n)}</b><small>${esc(a)}</small></div></div>`).join('');
 
+  /* --- "Vedi tutte" nei riquadri dei Servizi: mostrano le prime voci, il pulsante apre le altre --- */
+  for (const b of document.querySelectorAll('[data-espandi]')) {
+    const l = $(b.dataset.espandi), n = l.children.length;
+    if (n <= +b.dataset.vis) { l.classList.remove('chiusa'); continue; }
+    const scrivi = () => { const chiusa = l.classList.contains('chiusa'); b.textContent = chiusa ? `Vedi tutte (${n})` : 'Mostra meno'; b.setAttribute('aria-expanded', String(!chiusa)); };
+    b.setAttribute('aria-controls', l.id); b.hidden = false; scrivi();
+    b.onclick = () => { l.classList.toggle('chiusa'); scrivi(); };
+  }
+
   /* --- contenuti iniziali, che l'area amministratore usa come punto di partenza --- */
   const iso = e => e[0] + '-' + String(e[1]).padStart(2, '0') + '-' + String(e[2]).padStart(2, '0');
   AI.DEF = {

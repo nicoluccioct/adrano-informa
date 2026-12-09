@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AdranoInforma</title>
-<meta name="claude:search" content="Prototipo di un portale cittadino per un paese ai piedi dell'Etna. Ordinato dall'attualità ai servizi: in apertura il riquadro di oggi con prossimo evento, farmacia di turno, avvisi Etna ed emergenze, poi notizie dal Comune, eventi e allerta Etna; quindi la comunità con forum, una bacheca unica filtrabile per annunci, lavoro, animali smarriti, oggetti smarriti, aiuto a domicilio e professionisti, e le segnalazioni; poi turismo e attività locali; infine i servizi fissi: numeri utili, farmacie, trasporti e scuole. Menu fisso a quattro capitoli che segue lo scorrimento, banner con il castello normanno e l'Etna innevato, colori blu e arancione, area riservata all'amministratore con bozza e anteprima.">
-<meta name="theme-color" content="#163357">
+<meta name="claude:search" content="Prototipo di un portale cittadino per un paese ai piedi dell'Etna. Ordinato dall'attualità ai servizi: in apertura il riquadro di oggi con prossimo evento, farmacia di turno, avvisi Etna ed emergenze, poi notizie dal Comune, eventi e allerta Etna; quindi la comunità con forum, una bacheca unica filtrabile per annunci, lavoro, animali smarriti, oggetti smarriti, aiuto a domicilio e professionisti, e le segnalazioni; poi turismo e attività locali; infine i servizi fissi: numeri utili, farmacie, trasporti e scuole. Menu fisso a quattro capitoli che segue lo scorrimento, banner con il castello normanno e l'Etna innevato, colori mediterranei blu e terracotta, area riservata all'amministratore con bozza e anteprima.">
+<meta name="theme-color" content="#0F3D5E">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -13,7 +13,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AdranoInforma">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/stile.css">
 </head>
 <body>
@@ -35,6 +36,7 @@
 <symbol id="i-church" viewBox="0 0 24 24"><path d="M12 2v4M10 4h4M7 21v-9l5-5 5 5v9zM10 21v-4h4v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
 <symbol id="i-theatre" viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13zM3 8h18M7 21v-8M12 21v-8M17 21v-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
 <symbol id="i-tree" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 15v7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-bin" viewBox="0 0 24 24"><path d="M4 6h16M9 6V4h6v2M6 6l1 15h10l1-15M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-school" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
 </defs></svg>
 <header class="hero" id="top">
@@ -57,7 +59,7 @@
     <div data-g="comunita" hidden><a href="#forum">Forum</a><a href="#bacheca">Bacheca</a><a href="#animali">Animali smarriti</a><a href="#segnala">Segnalazioni</a></div>
     <div data-g="vivere" hidden><a href="#turismo">Cosa vedere</a><a href="#attivita">Attività</a></div>
     <div data-g="admin" hidden><a href="#admin">Area amministratore</a><a href="#oggi">Torna al sito</a></div>
-    <div data-g="servizi" hidden><a href="#numeri">Numeri utili</a><a href="#farmacie">Farmacie</a><a href="#orari">Trasporti</a><a href="#scuole">Scuole</a></div>
+    <div data-g="servizi" hidden><a href="#numeri">Numeri utili</a><a href="#farmacie">Farmacie</a><a href="#orari">Trasporti</a><a href="#rifiuti">Rifiuti</a><a href="#scuole">Scuole</a></div>
   </div>
 </nav>
 
@@ -144,6 +146,9 @@
   <div class="bd" data-segnala></div>
 </div></section>
 
+<!-- spazio sponsor: lontano da emergenze, Etna e numeri utili -->
+<aside class="sp-fascia" data-slot="fascia" aria-label="Sponsor" hidden></aside>
+
 <!-- ============ VIVERE ADRANO ============ -->
 <section class="chap c-viv" id="vivere" data-ch="vivere"><div class="wrap"><h2>Vivere Adrano</h2><p>Luoghi da scoprire, feste tradizionali e negozi del paese.</p><div class="chips"><a class="chip" href="#turismo">Cosa vedere</a><a class="chip" href="#feste">Feste tradizionali</a><a class="chip" href="#attivita">Attività</a></div></div></section>
 
@@ -160,64 +165,71 @@
   </div>
 </div></section>
 
-<section class="band alt" id="attivita" data-ch="vivere"><div class="wrap grid2">
-  <div>
-    <h2>Attività locali</h2>
-    <p class="lead">La vetrina dei negozi e dei locali di Adrano. Pizzerie e ristoranti potranno collegare il loro menu digitale.</p>
+<section class="band alt" id="attivita" data-ch="vivere"><div class="wrap">
+  <h2>La vetrina di Adrano</h2>
+  <p class="lead">Negozi, locali e professionisti del paese. Pizzerie e ristoranti potranno collegare il loro menu digitale.</p>
+  <div class="sp-grid" data-slot="vetrina" aria-label="Attività sponsor" hidden></div>
+  <div id="shopBox"></div>
+  <div class="sp-invito">
+    <div><h3>Vuoi la tua attività in vetrina?</h3><p>La vetrina è aperta a negozi, locali e professionisti di Adrano. Le attività compaiono solo con il consenso dei titolari, con dati e foto forniti da loro, e sono sempre segnate come <b>Sponsor</b>.</p></div>
+    <a class="btn primary" data-contatto-sponsor href="#forum">Contattaci</a>
   </div>
-  <div class="tile" id="shopBox"><h3>La vetrina è ancora vuota</h3><p>Le attività verranno aggiunte solo quando i titolari daranno il loro consenso, con dati e foto forniti da loro.</p></div>
 </div></section>
 
 <!-- ============ SERVIZI ============ -->
-<section class="chap c-ser" id="servizi" data-ch="servizi"><div class="wrap"><h2>Servizi</h2><p>Numeri utili, farmacie, trasporti e scuole: le informazioni fisse da tenere a portata di mano.</p><div class="chips"><a class="chip" href="#numeri">Numeri utili</a><a class="chip" href="#farmacie">Farmacie</a><a class="chip" href="#orari">Trasporti</a><a class="chip" href="#scuole">Scuole</a></div></div></section>
+<section class="chap c-ser" id="servizi" data-ch="servizi"><div class="wrap"><h2>Servizi</h2><p>Numeri utili, farmacie, trasporti e scuole: le informazioni fisse da tenere a portata di mano.</p><div class="chips"><a class="chip" href="#numeri">Numeri utili</a><a class="chip" href="#farmacie">Farmacie</a><a class="chip" href="#orari">Trasporti</a><a class="chip" href="#rifiuti">Rifiuti e mercato</a><a class="chip" href="#scuole">Scuole</a></div></div></section>
 
-<section class="band" id="numeri" data-ch="servizi"><div class="wrap grid2">
-  <div>
-    <h2>Numeri utili</h2>
-    <p class="lead">Le emergenze nazionali funzionano da qualsiasi telefono, gratis.</p>
-    <div class="list">
-      <div class="row sos"><div><b>Emergenze (numero unico)</b><small>Ambulanza, carabinieri, polizia, vigili del fuoco</small></div><a class="num big" href="tel:112">112</a></div>
-      <div class="row"><div><b>Emergenza sanitaria</b><small>Ambulanza</small></div><a class="num big" href="tel:118">118</a></div>
-      <div class="row"><div><b>Vigili del fuoco</b></div><a class="num" href="tel:115">115</a></div>
-      <div class="row"><div><b>Polizia di Stato</b></div><a class="num" href="tel:113">113</a></div>
-      <div class="row"><div><b>Antiviolenza e stalking</b><small>Attivo 24 ore su 24</small></div><a class="num" href="tel:1522">1522</a></div>
-    </div>
-  </div>
-  <div>
-    <h2>Numeri del paese</h2>
-    <p class="lead">I numeri locali non li abbiamo trovati su fonti sicure: ogni voce porta alla pagina ufficiale.</p>
-    <div class="list" id="locali"></div>
-  </div>
-</div></section>
+<section class="band alt" id="servizi-box" data-ch="servizi" aria-label="I servizi del paese"><div class="wrap">
+  <div class="sgrid">
 
-<section class="band alt" id="farmacie" data-ch="servizi"><div class="wrap">
-  <h2>Farmacie</h2>
-  <p class="lead">Le farmacie di Adrano. Il turno sarà indicato solo quando lo troveremo su una fonte ufficiale.</p>
-  <div class="turno" id="turnoBox"></div>
-  <span class="sample">Elenco da <a href="https://www.tuttocitta.it/farmacie/adrano">TuttoCittà</a>, ottobre 2026: da confermare</span>
-  <div class="farms" id="farmList"></div>
-</div></section>
+    <article class="sbox tall" id="numeri" data-box>
+      <header><span class="ico"><svg aria-hidden="true"><use href="#i-phone"/></svg></span><h2>Numeri utili</h2></header>
+      <p class="lead">Le emergenze nazionali funzionano da qualsiasi telefono, gratis.</p>
+      <div class="list">
+        <div class="row sos"><div><b>Emergenze (numero unico)</b><small>Ambulanza, carabinieri, polizia, vigili del fuoco</small></div><a class="num big" href="tel:112">112</a></div>
+        <div class="row"><div><b>Emergenza sanitaria</b><small>Ambulanza</small></div><a class="num big" href="tel:118">118</a></div>
+        <div class="row"><div><b>Vigili del fuoco</b></div><a class="num" href="tel:115">115</a></div>
+        <div class="row"><div><b>Polizia di Stato</b></div><a class="num" href="tel:113">113</a></div>
+        <div class="row"><div><b>Antiviolenza e stalking</b><small>Attivo 24 ore su 24</small></div><a class="num" href="tel:1522">1522</a></div>
+      </div>
+      <h3>Numeri del paese</h3>
+      <p class="hint">I numeri locali non li abbiamo trovati su fonti sicure: ogni voce porta alla pagina ufficiale.</p>
+      <div class="list" id="locali"></div>
+    </article>
 
-<section class="band" id="orari" data-ch="servizi"><div class="wrap grid2">
-  <div>
-    <h2>Circumetnea</h2>
-    <p class="lead">Secondo l'orario 2025/2026 pubblicato online, i treni per Randazzo e Paternò fermano ad Adrano Nord, mentre tra Paternò e Catania Borgo viaggiano autobus sostitutivi.</p>
-    <span class="sample">Fonte: <a href="https://www.e656.net/orario/ferrovia_circumetnea.html">e656.net</a>. Da verificare prima di partire</span>
-    <div class="list"><div class="row"><div><b>Orari ufficiali di treni e bus</b><small>Sito della Ferrovia Circumetnea</small></div><a class="btn primary" href="https://www.circumetnea.it">circumetnea.it</a></div></div>
-  </div>
-  <div>
-    <h2>Raccolta rifiuti e mercato</h2>
-    <p class="lead">Il calendario della raccolta e il giorno del mercato settimanale non li abbiamo trovati su una fonte ufficiale aggiornata. Li aggiungeremo appena verificati.</p>
-    <div class="list"><div class="row"><div><b>Avvisi del Comune</b></div><a class="btn" href="https://www.comune.adrano.ct.it/">Sito del Comune</a></div></div>
-  </div>
-</div></section>
+    <article class="sbox wide" id="farmacie" data-box>
+      <header><span class="ico"><svg aria-hidden="true"><use href="#i-farm"/></svg></span><h2>Farmacie</h2></header>
+      <p class="lead">Le farmacie di Adrano. Il turno sarà indicato solo quando lo troveremo su una fonte ufficiale.</p>
+      <div class="turno" id="turnoBox"></div>
+      <div class="farms chiusa" id="farmList"></div>
+      <button type="button" class="espandi" data-espandi="farmList" data-vis="6" hidden>Vedi tutte</button>
+      <p class="fonte">Elenco da <a href="https://www.tuttocitta.it/farmacie/adrano">TuttoCittà</a>, ottobre 2026: da confermare</p>
+    </article>
 
-<section class="band alt" id="scuole" data-ch="servizi"><div class="wrap">
-  <h2>Scuole</h2>
-  <p class="lead">Le scuole statali di Adrano. Orari, contatti e iscrizioni si trovano sul sito di ogni scuola o su Scuola in Chiaro del Ministero.</p>
-  <span class="sample">Fonte: <a href="https://www.tuttitalia.it/sicilia/72-adrano/98-scuole/">Tuttitalia</a></span>
-  <div class="farms" id="scuList"></div>
-  <p style="margin-top:18px"><a class="btn primary" href="https://cercalatuascuola.istruzione.it/">Cerca su Scuola in Chiaro</a></p>
+    <article class="sbox" id="orari" data-box>
+      <header><span class="ico"><svg aria-hidden="true"><use href="#i-train"/></svg></span><h2>Circumetnea</h2></header>
+      <p class="lead">Secondo l'orario 2025/2026 pubblicato online, i treni per Randazzo e Paternò fermano ad Adrano Nord, mentre tra Paternò e Catania Borgo viaggiano autobus sostitutivi.</p>
+      <p><a class="btn primary" href="https://www.circumetnea.it">Orari ufficiali su circumetnea.it</a></p>
+      <p class="fonte">Fonte: <a href="https://www.e656.net/orario/ferrovia_circumetnea.html">e656.net</a>. Da verificare prima di partire</p>
+    </article>
+
+    <article class="sbox" id="rifiuti" data-box>
+      <header><span class="ico"><svg aria-hidden="true"><use href="#i-bin"/></svg></span><h2>Rifiuti e mercato</h2></header>
+      <p class="lead">Il calendario della raccolta e il giorno del mercato settimanale non li abbiamo trovati su una fonte ufficiale aggiornata. Li aggiungeremo appena verificati.</p>
+      <p><span class="pill warn">Da verificare</span></p>
+      <p><a class="btn" href="https://www.comune.adrano.ct.it/">Avvisi sul sito del Comune</a></p>
+    </article>
+
+    <article class="sbox full" id="scuole" data-box>
+      <header><span class="ico"><svg aria-hidden="true"><use href="#i-school"/></svg></span><h2>Scuole</h2></header>
+      <p class="lead">Le scuole statali di Adrano. Orari, contatti e iscrizioni sono sul sito di ogni scuola o su Scuola in Chiaro.</p>
+      <div class="farms chiusa" id="scuList"></div>
+      <button type="button" class="espandi" data-espandi="scuList" data-vis="6" hidden>Vedi tutte</button>
+      <p><a class="btn primary" href="https://cercalatuascuola.istruzione.it/">Cerca su Scuola in Chiaro</a></p>
+      <p class="fonte">Fonte: <a href="https://www.tuttitalia.it/sicilia/72-adrano/98-scuole/">Tuttitalia</a></p>
+    </article>
+
+  </div>
 </div></section>
 
 <section class="band" id="admin" data-ch="admin" hidden><div class="wrap">
@@ -236,7 +248,7 @@
     <div><h4>Attualità</h4><a href="#oggi">Oggi</a><a href="#notizie">Notizie</a><a href="#eventi">Eventi</a><a href="#etna">Allerta Etna</a></div>
     <div><h4>Comunità</h4><a href="#forum">Forum</a><a href="#bacheca">Bacheca</a><a href="#lavoro">Lavoro</a><a href="#animali">Animali smarriti</a><a href="#segnala">Segnalazioni</a></div>
     <div><h4>Vivere Adrano</h4><a href="#turismo">Cosa vedere</a><a href="#feste">Feste</a><a href="#attivita">Attività</a></div>
-    <div><h4>Servizi</h4><a href="#numeri">Numeri utili</a><a href="#farmacie">Farmacie</a><a href="#orari">Trasporti</a><a href="#scuole">Scuole</a></div>
+    <div><h4>Servizi</h4><a href="#numeri">Numeri utili</a><a href="#farmacie">Farmacie</a><a href="#orari">Trasporti</a><a href="#rifiuti">Rifiuti</a><a href="#scuole">Scuole</a></div>
   </div>
   <p class="small">Fonti principali: Comune di Adrano, INGV Osservatorio Etneo, Protezione civile Regione Sicilia, Circumetnea, Wikivoyage, Tuttitalia, TuttoCittà.</p>
 </div></footer>
@@ -246,6 +258,7 @@
 <script src="js/archivio.js"></script>
 <script src="js/pagina.js"></script>
 <script src="js/bacheca.js"></script>
+<script src="js/sponsor.js"></script>
 <script src="js/forum.js"></script>
 <script src="js/riepilogo.js"></script>
 <script src="js/admin.js"></script>

@@ -1,3 +1,84 @@
+# Piano 8: servizi nei riquadri e spazi per gli sponsor (approvato e fatto il 2026-12-09, sul ramo di prova)
+
+Differenze rispetto al piano, decise durante il lavoro:
+- la logica degli sponsor sta in un file nuovo, `js/sponsor.js`, invece che in `pagina.js`: deve partire dopo la bacheca (che crea il posto "professionisti") e così resta tutta in un posto;
+- per non lasciare spazi vuoti, Numeri utili occupa due righe a sinistra, Farmacie e Circumetnea/Rifiuti stanno a destra, Scuole è larga quanto la griglia e mostra tutte e 6 le scuole;
+- c'è anche il riquadro "Rifiuti" nel menu, nella copertina e nel piè di pagina;
+- aprendo un link con # (es. `#farmacie`) la pagina risalta al punto giusto dopo il caricamento dei caratteri, e in fondo pagina il menu illumina l'ultima voce.
+
+Richiesta del 2026-12-09: i servizi non più a tutta pagina ma in riquadri appositi, come nella bozza "Adrano Utile", e spazi lasciati liberi per la vetrina degli sponsor. Sempre sul ramo di prova.
+
+## A. Servizi in riquadri
+Oggi Numeri utili, Farmacie, Trasporti e Scuole sono quattro fasce larghe quanto lo schermo. Diventano **una griglia di riquadri** sotto la copertina "Servizi" (3 colonne sul computer, 2 sul tablet, 1 sul telefono):
+
+| Riquadro | Cosa contiene |
+|---|---|
+| **Farmacie** (in evidenza, largo 2 colonne) | farmacia di turno in alto, poi l'elenco: si vedono le prime 4 e "Vedi tutte le farmacie" apre le altre |
+| **Numeri utili** | 112 in rosso, 118, 115, 113, 1522; sotto, i link "Numeri del paese" |
+| **Circumetnea** | la nota sugli orari e il pulsante per il sito ufficiale |
+| **Rifiuti e mercato** | lo stato attuale ("da verificare") e il link al Comune |
+| **Scuole** | le prime 4 scuole, "Vedi tutte" per le altre, pulsante Scuola in Chiaro |
+
+Ogni riquadro ha icona, titolo e la fonte in piccolo. Il contenuto è **dentro** il riquadro, senza finestre che si aprono: così funziona anche senza JavaScript e i link già esistenti (`#farmacie`, `#numeri`, il riquadro "Farmacia di turno" in Oggi, il menu, il piè di pagina) portano dritti al riquadro giusto.
+- `index.html`: le quattro sezioni diventano riquadri dentro una sola sezione; gli `id` restano gli stessi, così `pagina.js` continua a riempirli senza modifiche.
+- `js/menu.js`: piccola modifica perché la voce del sottomenu (Numeri utili, Farmacie…) si illumini anche quando sei su un riquadro e non su una sezione intera.
+- `css/stile.css`: stile della griglia e dei riquadri.
+
+## B. Spazi per gli sponsor
+Regola (dalla nota sull'obiettivo commerciale): ogni spazio è **scritto chiaramente "Sponsor"**, ha un aspetto diverso dalle informazioni (bordo tratteggiato terracotta) e **non sta mai vicino** a emergenze, Allerta Etna e Numeri utili.
+
+Tre posti:
+1. **Vetrina di Adrano** (capitolo Vivere, al posto di "La vetrina è ancora vuota"): griglia di 4 riquadri per attività, con foto, nome, categoria, una riga di testo e pulsanti "Chiama" / "WhatsApp" / "Mappa". Le attività inserite dall'amministratore restano come ora.
+2. **Fascia sponsor** tra la Comunità e Vivere Adrano: un riquadro largo, per un solo sponsor alla volta (es. evento o attività del territorio).
+3. **Riquadro professionisti** nella colonna della Bacheca, sotto il modulo "Scrivi in bacheca": per uno studio o un professionista.
+
+Come si gestiscono:
+- `js/dati.js`: nuovo elenco `sponsor` (vuoto per ora). Ogni sponsor ha: posto (vetrina / fascia / professionisti), nome, categoria, testo, telefono, link, foto e **data di scadenza**. Scaduta la data, sparisce da solo.
+- `js/pagina.js`: riempie i posti con gli sponsor validi.
+- **Spazi vuoti**: per non far sembrare il sito incompleto, i visitatori vedono solo un piccolo invito "Vuoi la tua attività in vetrina?" nella Vetrina. Tutti gli spazi vuoti, segnati con "Spazio disponibile", si vedono solo aprendo il sito con il link speciale `…/?spazi` (come la "Mappa spazi pubblicitari" della bozza), da mostrare ai commercianti.
+- Il pulsante "Contattaci" dell'invito ha bisogno di un tuo contatto (email o WhatsApp). Finché non me lo dai, il pulsante porta al forum.
+
+## C. Chiusura
+- `sw.js`: cache a `adranoinforma-v5`.
+- Prova a 1440, 768, 375 e 320 px, chiaro e scuro, con 0 sponsor e con sponsor finti solo in una copia temporanea (mai nel sito).
+- Aggiorno LEGGIMI ("come aggiungere uno sponsor").
+
+**Non in questo piano:** gestione degli sponsor dall'area amministratore, conteggio di visite e clic per gli sponsor, pagina dedicata per ogni attività. Servono più avanti, quando il sito sarà sul dominio vero con un database.
+
+---
+
+# Piano 7: prova della grafica "mediterranea" (approvato e fatto il 2026-12-09, sul ramo di prova)
+
+Fonte: `~/Downloads/adrano_utile_portale_servizi_e_territorio.html` (bozza grafica "Adrano Utile").
+Si lavora sul ramo di prova `claude/adrano-grafica-prova-21c40e`: il sito attuale non viene toccato finché non decidi.
+
+**Cosa prendo dalla bozza:** l'aspetto. **Cosa tengo del sito attuale:** tutti i contenuti, l'ordine dei capitoli, forum, bacheca, segnalazioni, area amministratore e i dati di `dati.js`.
+
+1. **`css/stile.css`** (quasi tutto il lavoro è qui):
+   - colori nuovi: fondo bianco calce `#FAF8F5`, testo e menu blu Tirreno `#0F3D5E`, accento terracotta `#C85A32`, verde ulivo `#3F6212` per "aperto/ok", oro agrume `#D97706` per i richiami; i colori dei capitoli diventano Tirreno (Comunità), terracotta scuro (Vivere), Tirreno notte (Servizi). Versione scura ricalcolata con gli stessi toni;
+   - caratteri: **Playfair Display** (titoli, elegante da giornale) + **Plus Jakarta Sans** (testo e pulsanti) al posto di Archivo + Inter;
+   - riquadri bianchi con angoli più tondi (16–20 px), ombra azzurrina leggera e, al passaggio del mouse, si alzano di 3 px con il bordo terracotta;
+   - pulsanti e filtri a "pillola" come nella bozza (es. i filtri della bacheca);
+   - titoletto piccolo in maiuscolo terracotta sopra i titoli delle sezioni (es. "UTILITÀ QUOTIDIANA");
+   - menu in alto: resta a linguette (funziona già con lo scorrimento), ma con i nuovi colori; il 112 resta rosso.
+2. **`index.html`**: cambio solo il collegamento ai caratteri, il colore `theme-color` e metto il banner del castello dentro una cornice con angoli tondi, come la foto della bozza. Niente testo sopra la foto, perché il nostro banner ha già la scritta.
+3. **`sw.js`**: passo la cache a una versione nuova, così chi ha l'app sul telefono vede la grafica aggiornata.
+4. **Prova**: apro la copia locale nel browser a 1440, 768 e 375 px, tema chiaro e scuro; controllo che i testi si leggano (contrasto) e che niente esca dallo schermo.
+5. Se ti piace: aggiorno LEGGIMI, scheda wiki e log. Se non ti piace: si butta il ramo e il sito resta com'è.
+
+**Cosa NON prendo dalla bozza, e perché:**
+- **Tailwind dal CDN**: è pensato per prototipi, non per siti veri (pesante e lento), e costringerebbe a riscrivere tutto l'HTML, anche quello creato dai file JS. Rifaccio lo stesso aspetto con il nostro CSS.
+- **Dati inventati**: "Farmacia Santa Lucia, Via Roma 54", il telefono 095 7691234, gli orari del CCR, le attività con coupon e il meteo "16°C" sono finti. Restano i nostri dati con le fonti.
+- **Foto Unsplash**: non è Adrano. Teniamo il banner vero con castello ed Etna.
+- **Sponsor, "Mappa spazi pubblicitari" e simulatore prezzi**: utili per il futuro commerciale, ma prima viene la fiducia dei cittadini. Li possiamo fare come passo separato.
+
+**Fatto in più durante la prova:** sotto i 360 px (telefoni piccoli) il menu è un po' più stretto, perché con il nuovo carattere le quattro linguette non ci stavano; l'altezza del menu sul telefono è passata da 96 a 100 px, così i titoli non finiscono sotto il menu quando tocchi una voce.
+`.claude/launch.json` serve solo per aprire la copia locale nel browser (http://localhost:8765).
+
+**Da decidere dopo (non in questa prova):** la barra di ricerca "Cerca servizio" della bozza è una bella idea anche per noi; è una funzione nuova, quindi va in un piano a parte.
+
+---
+
 # Piano 6: riquadro "Ultimi dalla comunità" (approvato e fatto il 2026-12-09)
 
 Scelta in chat il 2026-12-09: riepilogo di tutto quello che si scrive (forum, bacheca, segnalazioni).

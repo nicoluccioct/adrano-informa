@@ -30,14 +30,14 @@
     box.innerHTML = `<div>
       ${multi ? `<div class="chips" role="group" aria-label="Filtra la bacheca" data-fil>${['tutti', ...secs].map(s => `<button type="button" data-fs="${s}" aria-pressed="${s === 'tutti'}">${s === 'tutti' ? 'Tutti' : SEC[s].nome}</button>`).join('')}</div><p class="hint bdesc" data-desc></p>` : ''}
       <p class="status" data-st aria-live="polite">Caricamento…</p><div class="items" data-items></div></div>
-      <form data-f><h3>${multi ? 'Scrivi in bacheca' : 'Scrivi qui'}</h3>
+      <div class="bd-side"><form data-f><h3>${multi ? 'Scrivi in bacheca' : 'Scrivi qui'}</h3>
       ${multi ? `<label>Sezione<select data-k="sec">${secs.map(s => `<option value="${s}">${SEC[s].nome}</option>`).join('')}</select></label>` : ''}
       <label>Tipo<select data-k="kind"></select></label>
       <label>Titolo<input data-k="title" required maxlength="100"></label>
       <label>Dettagli<textarea data-k="text" maxlength="800"></textarea></label>
       <label data-contatto>Contatto (facoltativo)<input data-k="contact" maxlength="80" placeholder="Telefono o email"></label>
       <button class="primary" type="submit"></button>
-      <p class="hint" data-note></p></form>`;
+      <p class="hint" data-note></p></form>${multi ? '<aside class="sp-pro" data-slot="professionisti" aria-label="Sponsor" hidden></aside>' : ''}</div>`;
     st.form = box.querySelector('[data-f]');
     st.q = k => st.form.querySelector(`[data-k="${k}"]`);
     impostaModulo(st, secs[0]);

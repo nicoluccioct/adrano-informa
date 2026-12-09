@@ -76,6 +76,21 @@ AI.dati = {
     ['Giardino della Vittoria', 'Giardino pubblico curato nel centro del paese.', 'tree']
   ],
 
+  /* SPONSOR: le attività che pagano per farsi vedere. Ogni sponsor è sempre segnato "Sponsor" sulla pagina.
+     posto: 'vetrina' (fino a 4, nel capitolo Vivere), 'fascia' (1, tra Comunità e Vivere),
+            'professionisti' (1, accanto alla Bacheca). Mai vicino a emergenze, Etna e numeri utili.
+     fino: ultimo giorno in cui si vede, 'AAAA-MM-GG'. Obbligatorio: dopo quella data sparisce da solo.
+     foto: un file nella cartella "sponsor" (es. 'sponsor/forno.jpg') oppure un indirizzo https. Facoltativa.
+     Esempio (da copiare togliendo le due barre //):
+     // { posto: 'vetrina', nome: 'Forno Esempio', categoria: 'Panificio', testo: 'Pane casereccio cotto a legna.',
+     //   telefono: '095 000000', whatsapp: '333 0000000', indirizzo: 'Via Roma 1', link: 'https://...',
+     //   foto: 'sponsor/forno.jpg', fino: '2027-03-31' }, */
+  sponsor: [
+  ],
+  /* Contatto per chi vuole entrare in vetrina: un'email, un numero WhatsApp o un link https.
+     Vuoto: il pulsante "Contattaci" porta al forum. */
+  contattoSponsor: '',
+
   /* Scuole statali: [nome, indirizzo]. Fonte: Tuttitalia */
   scuole: [
     ['Istituto comprensivo "Giuseppe Guzzardi"', 'Via San Giovanni, 30'],

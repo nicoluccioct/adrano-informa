@@ -5,12 +5,13 @@ Questa cartella contiene il sito AdranoInforma, il portale cittadino di Adrano (
 ## Cosa c'è dentro
 
 - **index.html**: la struttura della pagina (titoli, sezioni, testi fissi). Va tenuto insieme alle cartelle `css` e `js` e alle immagini.
-- **css/stile.css**: tutta la grafica (colori, caratteri, impaginazione per computer e telefono).
-- **js/dati.js**: i dati fissi: farmacie, eventi, notizie, luoghi, scuole, numeri del paese. **Per aggiornare un evento o una farmacia tocca solo questo file.**
+- **css/stile.css**: tutta la grafica (colori, caratteri, impaginazione per computer e telefono). Stile "mediterraneo": fondo bianco calce, blu Tirreno, terracotta, caratteri Playfair Display (titoli) e Plus Jakarta Sans (testo).
+- **js/dati.js**: i dati fissi: farmacie, eventi, notizie, luoghi, scuole, numeri del paese, sponsor. **Per aggiornare un evento, una farmacia o uno sponsor tocca solo questo file.**
 - **js/archivio.js**: l'unico collegamento all'archivio condiviso, più le funzioni in comune. Per passare a un database vero (es. Supabase) si riscrive solo questo file.
 - **js/pagina.js**: riempie le parti fisse della pagina con i dati di `dati.js`.
 - **js/riepilogo.js**: il riquadro "Ultimi dalla comunità" in cima alla sezione Comunità (le ultime 6 cose scritte in forum, bacheca e segnalazioni, più i numeri delle segnalazioni da gestire, prese in carico e risolte) e la riga "Oggi nella comunità" sotto le caselle di Oggi. Non si collega all'archivio da solo: riceve i dati da bacheca.js e forum.js.
 - **js/bacheca.js**: la bacheca unica (annunci, lavoro, animali smarriti, oggetti smarriti, aiuto, professionisti) e le segnalazioni.
+- **js/sponsor.js**: gli spazi per gli sponsor (vetrina, fascia, professionisti) e la mappa degli spazi liberi.
 - **js/forum.js**: il forum.
 - **js/admin.js**: l'area amministratore (moderazione, bozze, anteprima, pubblicazione).
 - **js/menu.js**: il menu che segue lo scorrimento, il tasto "torna su" e l'app sul telefono.
@@ -27,11 +28,24 @@ Dall'attualità ai servizi, in quattro capitoli. Il menu fisso in alto ha una li
 
 1. **Attualità**: Oggi (prossimo evento, farmacia di turno, Etna, emergenze), Notizie dal Comune, Eventi, Allerta Etna.
 2. **Comunità**: Forum, Bacheca (una sola, con i filtri Annunci · Lavoro · Animali smarriti · Oggetti smarriti · Aiuto a domicilio · Professionisti), Segnalazioni. I vecchi indirizzi come `#lavoro` aprono la bacheca con quel filtro; `#animali` apre gli animali smarriti, che hanno anche una voce nel menu. I messaggi di animali scritti prima della separazione (sezione "smarriti" con tipo "Animale perso/trovato") vengono mostrati da soli tra gli animali, senza toccare l'archivio.
-3. **Vivere Adrano**: Cosa vedere, Feste tradizionali, Attività locali.
-4. **Servizi**: Numeri utili, Farmacie, Trasporti e rifiuti, Scuole.
+3. **Vivere Adrano**: Cosa vedere, Feste tradizionali, La vetrina di Adrano (attività e sponsor).
+4. **Servizi**: una griglia di riquadri (Numeri utili, Farmacie in evidenza, Circumetnea, Rifiuti e mercato, Scuole). Le liste lunghe mostrano le prime voci e il pulsante "Vedi tutte".
 
 Il tasto rosso **112** resta sempre visibile nel menu, anche se i numeri utili ora sono in fondo.
 Versioni precedenti in `~/Progetti/_da-controllare/`: `AdranoInforma-index-prima.html` (prima del riordino) e `AdranoInforma-index-v2-prima-divisione.html` (file unico, prima della divisione in file e della bacheca unita).
+
+## Sponsor
+
+Tre spazi, sempre scritti "Sponsor" e con un aspetto diverso dalle informazioni. Non stanno mai vicino a emergenze, Allerta Etna e numeri utili.
+
+1. **Vetrina di Adrano** (capitolo Vivere): fino a 4 attività.
+2. **Fascia sponsor** tra Comunità e Vivere Adrano: 1 sponsor.
+3. **Professionisti**, nella colonna della Bacheca sotto il modulo: 1 sponsor.
+
+**Come aggiungere uno sponsor:** in `js/dati.js`, nell'elenco `sponsor`, copia l'esempio scritto nel commento e cambia i dati. `fino` (ultimo giorno, `AAAA-MM-GG`) è obbligatorio: dopo quella data lo sponsor sparisce da solo. La foto va nella cartella `sponsor/` (es. `sponsor/forno.jpg`); senza foto compare l'iniziale del nome.
+**Contatto per chi vuole entrare in vetrina:** `contattoSponsor` in `js/dati.js` (email, numero WhatsApp o link https). Vuoto: il pulsante "Contattaci" porta al forum.
+**Mappa degli spazi:** aprendo il sito con `?spazi` alla fine dell'indirizzo (es. `adranoinforma.it/?spazi`) si vedono anche i posti liberi, con il bordo tratteggiato. È la pagina da mostrare ai commercianti; i visitatori normali vedono solo l'invito "Vuoi la tua attività in vetrina?".
+Da fare più avanti, con il database: gestione degli sponsor dall'area amministratore, conteggio di visite e clic, pagina per ogni attività.
 
 ## Come funziona oggi (versione di prova)
 
