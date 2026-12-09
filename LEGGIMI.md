@@ -5,13 +5,15 @@ Questa cartella contiene il sito AdranoInforma, il portale cittadino di Adrano (
 ## Cosa c'è dentro
 
 - **index.html**: la struttura della pagina (titoli, sezioni, testi fissi). Va tenuto insieme alle cartelle `css` e `js` e alle immagini.
+- **per-le-attivita.html**: la pagina per i commercianti ("Fai conoscere la tua attività"): spiega gli spazi sponsor e le regole. Si raggiunge solo dal piè di pagina.
 - **css/stile.css**: tutta la grafica (colori, caratteri, impaginazione per computer e telefono). Stile "mediterraneo": fondo bianco calce, blu Tirreno, terracotta, caratteri Playfair Display (titoli) e Plus Jakarta Sans (testo).
 - **js/dati.js**: i dati fissi: farmacie, eventi, notizie, luoghi, scuole, numeri del paese, sponsor. **Per aggiornare un evento, una farmacia o uno sponsor tocca solo questo file.**
 - **js/archivio.js**: l'unico collegamento all'archivio condiviso, più le funzioni in comune. Per passare a un database vero (es. Supabase) si riscrive solo questo file.
 - **js/pagina.js**: riempie le parti fisse della pagina con i dati di `dati.js`.
 - **js/riepilogo.js**: il riquadro "Ultimi dalla comunità" in cima alla sezione Comunità (le ultime 6 cose scritte in forum, bacheca e segnalazioni, più i numeri delle segnalazioni da gestire, prese in carico e risolte) e la riga "Oggi nella comunità" sotto le caselle di Oggi. Non si collega all'archivio da solo: riceve i dati da bacheca.js e forum.js.
 - **js/bacheca.js**: la bacheca unica (annunci, lavoro, animali smarriti, oggetti smarriti, aiuto, professionisti) e le segnalazioni.
-- **js/sponsor.js**: gli spazi per gli sponsor (vetrina, fascia, professionisti) e la mappa degli spazi liberi.
+- **js/sponsor.js**: gli spazi per gli sponsor (vetrina, fascia, professionisti, eventi), i filtri della vetrina, le offerte, la rotazione a turno, la mappa degli spazi liberi e i clic per le statistiche.
+- **js/cerca.js**: la barra "Cerca nel portale" in cima a Oggi. Cerca tra servizi, farmacie, scuole, eventi, luoghi, sezioni della comunità e attività sponsor (sempre dopo i servizi, al massimo 3, segnate "Sponsor"). Tutto nel browser: le parole cercate non vanno da nessuna parte.
 - **js/forum.js**: il forum.
 - **js/admin.js**: l'area amministratore (moderazione, bozze, anteprima, pubblicazione).
 - **js/menu.js**: il menu che segue lo scorrimento, il tasto "torna su" e l'app sul telefono.
@@ -36,16 +38,21 @@ Versioni precedenti in `~/Progetti/_da-controllare/`: `AdranoInforma-index-prima
 
 ## Sponsor
 
-Tre spazi, sempre scritti "Sponsor" e con un aspetto diverso dalle informazioni. Non stanno mai vicino a emergenze, Allerta Etna e numeri utili.
+Quattro spazi, sempre scritti "Sponsor" e con un aspetto diverso dalle informazioni. Non stanno mai vicino a emergenze, Allerta Etna e numeri utili. Niente popup, video automatici o caroselli che girano da soli.
 
-1. **Vetrina di Adrano** (capitolo Vivere): fino a 4 attività.
-2. **Fascia sponsor** tra Comunità e Vivere Adrano: 1 sponsor.
-3. **Professionisti**, nella colonna della Bacheca sotto il modulo: 1 sponsor.
+1. **Vetrina di Adrano** (capitolo Vivere): tutte le attività attive. Se ci sono attività di almeno due categorie (`gruppo`: mangiare, comprare, benessere, servizi, professionisti) compaiono i filtri. L'ordine cambia a ogni visita, così nessuno è sempre ultimo.
+2. **Fascia sponsor** tra Comunità e Vivere Adrano: si può vendere a più attività, ne compare una per visita, a turno.
+3. **Professionisti**, nella colonna della Bacheca sotto il modulo: anche questo a turno.
+4. **Sponsor degli eventi**: riga "Con il sostegno di…" sotto il programma degli eventi, fino a 3 nomi.
+
+**Offerta della settimana:** `offerta` e `offertaFino` nello sponsor. Si vede nella scheda e nella ricerca solo fino a quella data.
 
 **Come aggiungere uno sponsor:** in `js/dati.js`, nell'elenco `sponsor`, copia l'esempio scritto nel commento e cambia i dati. `fino` (ultimo giorno, `AAAA-MM-GG`) è obbligatorio: dopo quella data lo sponsor sparisce da solo. La foto va nella cartella `sponsor/` (es. `sponsor/forno.jpg`); senza foto compare l'iniziale del nome.
 **Contatto per chi vuole entrare in vetrina:** `contattoSponsor` in `js/dati.js` (email, numero WhatsApp o link https). Vuoto: il pulsante "Contattaci" porta al forum.
 **Mappa degli spazi:** aprendo il sito con `?spazi` alla fine dell'indirizzo (es. `adranoinforma.it/?spazi`) si vedono anche i posti liberi, con il bordo tratteggiato. È la pagina da mostrare ai commercianti; i visitatori normali vedono solo l'invito "Vuoi la tua attività in vetrina?".
-Da fare più avanti, con il database: gestione degli sponsor dall'area amministratore, conteggio di visite e clic, pagina per ogni attività.
+**Pagina per i commercianti:** `per-le-attivita.html` spiega gli spazi con i link alla mappa. I prezzi non ci sono: "su richiesta".
+**Statistiche dei clic (da attivare sul dominio vero):** ogni clic su Chiama, WhatsApp, Mappa, Sito, sulla ricerca di uno sponsor e su Contattaci manda un evento a **Plausible**, uno strumento di statistiche senza cookie (quindi niente banner dei cookie). Per attivarlo: crea l'account su plausible.io con il tuo dominio e aggiungi nell'`<head>` di `index.html` e `per-le-attivita.html` la riga che ti dà Plausible (`<script defer data-domain="adranoinforma.it" src="https://plausible.io/js/script.tagged-events.js"></script>`). Poi in Plausible, alla voce "Goals", aggiungi gli eventi personalizzati `Clic sponsor` e `Contatto spazi sponsor`. Finché lo script non c'è, i clic non vengono contati e la pagina funziona lo stesso. Plausible costa qualche euro al mese; in alternativa c'è Umami, gratuito se lo installi tu.
+Da fare più avanti, con il database: gestione degli sponsor dall'area amministratore, pagina per ogni attività.
 
 ## Come funziona oggi (versione di prova)
 

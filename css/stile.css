@@ -13,9 +13,10 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:var(--nav-h);-webkit-text-size-adjust:100%;text-size-adjust:100%;scrollbar-color:#9aa3b2 transparent;accent-color:var(--acc)}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-tap-highlight-color:rgba(200,90,50,.2);caret-color:var(--acc)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);font-size-adjust:from-font;overflow-x:clip;-webkit-tap-highlight-color:rgba(200,90,50,.2);caret-color:var(--acc)}
 ::selection{background:rgba(200,90,50,.28);background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit}
-h1,h2,h3{font-family:var(--serif);line-height:1.12;letter-spacing:-.01em;margin:0;text-wrap:balance}
+p,li,small{text-wrap:pretty}
+h1,h2,h3{font-family:var(--serif);font-size-adjust:from-font;line-height:1.12;letter-spacing:-.01em;margin:0;text-wrap:balance}
 h1{font-size:clamp(32px,6vw,52px);font-weight:700}
 h2{font-size:clamp(28px,3.8vw,40px);font-weight:700;margin-bottom:8px}
 h3{font-size:18px;font-weight:700}
@@ -31,7 +32,8 @@ a:hover{text-decoration-thickness:2px}
 .side{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:start}
 .side>div:first-child{position:sticky;top:calc(var(--nav-h) + 20px)}
 .list{display:grid;gap:10px}
-[hidden]{display:none!important}
+[hidden]:not([hidden=until-found]){display:none!important}
+main [tabindex="-1"]:focus{outline:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* titoletto del capitolo sopra il titolo della sezione, come nei giornali */
@@ -73,14 +75,34 @@ nav.cnav{position:sticky;top:0;z-index:5;background:var(--lava);box-shadow:0 8px
 .cnav .sub a.on{color:var(--ink);border-bottom-color:var(--acc)}
 .cnav .sub a:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
 
+/* cerca nel portale */
+search{display:block}
+.cerca{position:relative;margin:0 0 18px}
+.cerca-campo{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:6px 8px 6px 16px;box-shadow:var(--sh);transition:border-color .2s,box-shadow .2s}
+.cerca-campo:focus-within{border-color:var(--acc);box-shadow:var(--sh-h);outline:3px solid var(--acc);outline-offset:2px}
+.cerca-campo svg{width:22px;height:22px;flex:none;color:var(--acc2)}
+.cerca-campo input{border:0;background:none;padding:10px 4px;font-size:17px;min-height:48px}
+.cerca-campo input:focus-visible{outline:none}
+.cerca-ris{list-style:none;margin:8px 0 0;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh-h);display:grid;gap:2px}
+.cerca-ris a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;align-items:baseline;padding:10px 12px;border-radius:12px;color:var(--ink);text-decoration:none}
+.cerca-ris a:hover,.cerca-ris a:focus-visible{background:var(--card);outline:none}
+.cerca-ris a:focus-visible{box-shadow:inset 0 0 0 2px var(--acc)}
+.cerca-tipo{grid-row:span 2;font:700 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);padding-top:4px;min-width:8.5em}
+.cerca-ris small{color:var(--soft);font-size:14px}
+.cerca-ris .sp-ris{border-top:1px dashed var(--line);margin-top:4px;padding-top:4px}
+.cerca-ris .sp-ris .cerca-tipo{color:var(--acc2)}
+.cerca-vuoto{padding:12px;color:var(--soft)}
+.cerca-veloci{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:10px 0 0;font-size:14px;color:var(--soft)}
+.cerca-veloci a{font-weight:600;min-height:32px;display:inline-flex;align-items:center}
+
 /* oggi */
 .oggi{padding-block:clamp(28px,4vw,48px)}
 .ohead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px;margin-bottom:18px}
 .ohead h2{font-size:clamp(30px,4.6vw,46px);margin:0}
 .ohead p{margin:0;max-width:52ch;font-size:15px}
 .today{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.today .tile{display:flex;gap:14px;align-items:flex-start;text-decoration:none;color:var(--ink);transition:border-color .25s,transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s}
-.today a.tile:hover{border-color:var(--acc);transform:translateY(-3px);box-shadow:var(--sh-h)}
+.today .tile{display:flex;gap:14px;align-items:flex-start;text-decoration:none;color:var(--ink);transition:border-color .25s,translate .25s cubic-bezier(.16,1,.3,1),box-shadow .25s}
+.today a.tile:hover{border-color:var(--acc);box-shadow:var(--sh-h)}
 .today a.tile:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .today .tile .ico{width:40px;height:40px;margin:2px 0 0}
 .today .tile .ico svg{width:21px;height:21px}
@@ -183,12 +205,12 @@ nav.cnav{position:sticky;top:0;z-index:5;background:var(--lava);box-shadow:0 8px
 .riep .nums span{font-size:13px;color:var(--soft)}
 .riep .more{margin-top:auto;padding-top:16px;font-weight:600;color:var(--acc2)}
 /* riga in "Oggi" che rimanda alla comunità */
-.comline{display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;background:var(--surface);box-shadow:var(--sh);transition:border-color .25s,transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s}
+.comline{display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;background:var(--surface);box-shadow:var(--sh);transition:border-color .25s,translate .25s cubic-bezier(.16,1,.3,1),box-shadow .25s}
 .comline[hidden]{display:none}
 .comline svg{width:20px;height:20px;flex:none;color:var(--c-com)}
 .comline span:not(.vai){flex:1 1 0;min-width:0}
 .comline .vai{margin-left:auto;font-weight:600;color:var(--acc2);white-space:nowrap}
-.comline:hover{border-color:var(--acc);transform:translateY(-2px);box-shadow:var(--sh-h)}
+.comline:hover{border-color:var(--acc);box-shadow:var(--sh-h)}
 .comline:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .c-viv{background:var(--c-viv)}
 .c-ser{background:var(--c-ser)}
@@ -213,8 +235,8 @@ textarea{min-height:90px;resize:vertical}
 .status{font-size:14px;color:var(--soft);margin:0 0 12px}
 
 /* comunità */
-.topic{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);transition:border-color .25s,transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s;padding:14px 16px;cursor:pointer;color:var(--ink);font:inherit;min-height:44px}
-.topic:hover{border-color:var(--acc);transform:translateY(-2px);box-shadow:var(--sh-h)}
+.topic{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);transition:border-color .25s,translate .25s cubic-bezier(.16,1,.3,1),box-shadow .25s;padding:14px 16px;cursor:pointer;color:var(--ink);font:inherit;min-height:44px}
+.topic:hover{border-color:var(--acc);box-shadow:var(--sh-h)}
 .topic b{display:block;font-size:17px;margin:4px 0 2px}
 .topic small,.meta{font-size:14px;color:var(--soft)}
 .post{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);padding:14px 16px}
@@ -266,8 +288,8 @@ td.t{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
    Mai vicino a emergenze, Allerta Etna e numeri utili. */
 .bd-side{display:grid;gap:16px;align-content:start}
 .sp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:20px}
-.sp{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column;transition:border-color .25s,transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s}
-.sp:hover{transform:translateY(-3px);box-shadow:var(--sh-h);border-color:var(--acc)}
+.sp{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column;transition:border-color .25s,translate .25s cubic-bezier(.16,1,.3,1),box-shadow .25s}
+.sp:hover{box-shadow:var(--sh-h);border-color:var(--acc)}
 .sp-foto{aspect-ratio:4/3;background:var(--card);background:linear-gradient(135deg,var(--card),color-mix(in srgb,var(--acc) 16%,var(--card)));display:grid;place-items:center}
 /* senza foto: solo l'iniziale, in una striscia più bassa */
 .sp-foto.senza{aspect-ratio:auto;height:110px}
@@ -281,7 +303,7 @@ td.t{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
 .sp-btn{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:10px}
 .sp-btn .btn{padding:0 14px;font-size:14px}
 .sp-libero{border:2px dashed var(--acc);background:rgba(200,90,50,.04);box-shadow:none;padding:20px;gap:10px;align-items:flex-start;justify-content:center;min-height:190px}
-.sp-libero:hover{transform:none;box-shadow:none}
+.sp-libero:hover{box-shadow:none}
 .sp-fascia{padding:clamp(28px,4vw,56px) max(5vw,16px);border-top:1px solid var(--line)}
 .sp-fascia>.sp{max-width:1240px;margin:0 auto;flex-direction:row}
 .sp-fascia .sp-foto{flex:0 0 38%;aspect-ratio:auto;min-height:240px}
@@ -296,10 +318,29 @@ td.t{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
 .sp-invito{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;padding:22px 24px;border:1px dashed var(--acc);border-radius:20px;background:var(--surface)}
 .sp-invito h3{font-size:21px;margin-bottom:6px}
 .sp-invito p{margin:0;max-width:64ch;color:var(--soft);font-size:15px}
+.sp-off{margin-top:4px!important;padding:8px 10px;border-radius:10px;background:var(--note);border:1px solid var(--noteb);color:var(--ink)!important;font-size:14px!important}
+.sp-off b{color:var(--acc2);margin-right:4px}
+.sp-off small{color:var(--soft)}
+.sp-fil{margin:-4px 0 16px}
+.sp-eventi{margin-top:18px;padding:12px 14px;border:1px dashed var(--line);border-radius:14px;font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.sp-eventi a{font-weight:600}
+.sp-eventi>.sp-libero{flex:1 1 100%;min-height:0}
+.sp-azioni{display:flex;flex-wrap:wrap;gap:8px}
 #shopBox{margin-bottom:20px}
 #shopBox:empty{display:none}
 .sp-mappa{background:#A64623;color:#fff;padding:10px max(5vw,16px);font-weight:600}
 .sp-mappa a{color:#fff}
+
+/* pagina "Per le attività" */
+.pa-top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.pa-top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pa-logo{font:700 22px var(--serif);color:var(--ink);text-decoration:none}
+.pa-top .btn{white-space:nowrap}
+.pa-hero h1{font-size:clamp(36px,6vw,64px);margin-bottom:14px;max-width:18ch}
+.pa-formati{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+.pa-formati .sbox h3{font-size:21px;margin:0}
+.pa-formati .sbox p{color:var(--soft);font-size:15px}
+.pa-formati .sbox p:last-child{margin:auto 0 0}
 
 /* servizi in riquadri: griglia di schede invece di fasce a tutta pagina */
 .sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;grid-auto-flow:dense}
@@ -321,7 +362,10 @@ td.t{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
 .sbox .row.sos{background:var(--sos)}
 .sbox .turno{max-width:none;box-shadow:none;margin-bottom:16px}
 .sbox .farms{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
-#farmList.chiusa>:nth-child(n+7),#scuList.chiusa>:nth-child(n+7){display:none}
+/* le voci in più di una lista: nascoste ma trovabili con "Cerca nella pagina" (hidden="until-found").
+   Bordi e sfondi stanno sulle righe dentro, mai sul contenitore nascosto. */
+.altre{grid-column:1/-1;display:grid;grid-template-columns:inherit;gap:inherit}
+.altre[hidden]{margin-top:-10px}
 .sbox .espandi{align-self:flex-start;margin:12px 0 4px}
 .sbox .fonte{margin:auto 0 0;padding-top:14px;font-size:13px;color:var(--soft)}
 
@@ -348,11 +392,37 @@ footer a{color:#ffb197}
 .fcols a{display:block;padding:5px 0;text-decoration:none}
 .fcols a:hover{text-decoration:underline}
 footer .small{font-size:13px;color:#a9aeb8;border-top:1px solid #1d4f73;margin-top:28px;padding-top:16px}
-.totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:6;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--lava);color:#fff;box-shadow:0 6px 18px -6px rgba(10,20,40,.55);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .35s cubic-bezier(.16,1,.3,1)}
-.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:6;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--lava);color:#fff;box-shadow:0 6px 18px -6px rgba(10,20,40,.55);opacity:0;pointer-events:none;transition:opacity .25s,translate .35s cubic-bezier(.16,1,.3,1)}
+.totop.show{opacity:1;pointer-events:auto}
 .totop svg{width:22px;height:22px}
 .totop:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+/* menu attaccato in alto: ombra più marcata e, dove si può, fondo velato che lascia intravedere la pagina */
+nav.cnav{transition:box-shadow .25s}
+.cnav.fissato{box-shadow:0 12px 28px -12px rgba(10,20,40,.6)}
+@supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){
+  .cnav.fissato{background:rgba(15,61,94,.9);background:color-mix(in srgb,var(--lava) 90%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3)}
+  .cnav.fissato .sub,.cnav.fissato .ch a[aria-current]{background:color-mix(in srgb,var(--bg) 90%,transparent)}
+}
+
+/* movimento: solo per chi non ha chiesto al telefono di ridurre le animazioni.
+   I cambi di colore e di ombra restano per tutti; qui c'è solo ciò che si sposta. */
+@media(prefers-reduced-motion:no-preference){
+  .today a.tile:hover,.sp:not(.sp-libero):hover{translate:0 -3px}
+  .comline:hover,.topic:hover{translate:0 -2px}
+  .totop{translate:0 12px}
+  .totop.show{translate:0 0}
+  /* "Vedi tutte": le voci in più compaiono morbide */
+  .altre:not([hidden]){animation:apri .35s cubic-bezier(.16,1,.3,1)}
+}
+@keyframes apri{from{opacity:0;translate:0 -6px}}
+/* le schede salgono leggermente mentre entrano nello schermo: solo CSS, solo dove il browser lo sa fare.
+   Nell'ultimo fotogramma manca "translate", così resta libero per l'effetto al passaggio del mouse. */
+@supports (animation-timeline:view()){
+  @media(prefers-reduced-motion:no-preference){
+    .sbox,.sp,.shop,.ev,#newsList .row,.feste .row,.sp-invito{animation:entra linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+  }
+}
+@keyframes entra{from{opacity:0;translate:0 28px}}
 
 /* schermi più piccoli */
 @media(max-width:980px){.sp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.today{grid-template-columns:repeat(2,minmax(0,1fr))}.fcols{grid-template-columns:repeat(3,minmax(0,1fr))}.fcols>div:first-child{grid-column:1/-1}}
@@ -391,6 +461,9 @@ footer .small{font-size:13px;color:#a9aeb8;border-top:1px solid #1d4f73;margin-t
   .cnav .sub a{font-size:14px;padding:0 10px}
   .today{gap:8px}
   .sp-grid{grid-template-columns:minmax(0,1fr)}
+  /* risultati della ricerca: sul telefono il tipo va sopra il titolo */
+  .cerca-ris a{grid-template-columns:minmax(0,1fr)}
+  .cerca-tipo{grid-row:auto;min-width:0;padding:0 0 4px}
   .today .tile{padding:12px 14px}
   .today .tile .ico{display:none}
   .today .v{font-size:17px}

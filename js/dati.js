@@ -77,14 +77,20 @@ AI.dati = {
   ],
 
   /* SPONSOR: le attività che pagano per farsi vedere. Ogni sponsor è sempre segnato "Sponsor" sulla pagina.
-     posto: 'vetrina' (fino a 4, nel capitolo Vivere), 'fascia' (1, tra Comunità e Vivere),
-            'professionisti' (1, accanto alla Bacheca). Mai vicino a emergenze, Etna e numeri utili.
+     posto: 'vetrina'        tutte quelle attive, nel capitolo Vivere (con i filtri per categoria);
+            'fascia'         tra Comunità e Vivere: se sono più di una, compaiono a turno, una per visita;
+            'professionisti' accanto alla Bacheca, anche questo a turno;
+            'eventi'         riga "Con il sostegno di…" sotto il programma degli eventi (fino a 3 nomi).
+            Mai vicino a emergenze, Etna e numeri utili.
+     gruppo: categoria della vetrina: 'mangiare', 'comprare', 'benessere', 'servizi' o 'professionisti'.
      fino: ultimo giorno in cui si vede, 'AAAA-MM-GG'. Obbligatorio: dopo quella data sparisce da solo.
+     offerta + offertaFino: l'offerta della settimana (es. '-10% sui dolci'), si vede fino a quel giorno. Facoltative.
      foto: un file nella cartella "sponsor" (es. 'sponsor/forno.jpg') oppure un indirizzo https. Facoltativa.
      Esempio (da copiare togliendo le due barre //):
-     // { posto: 'vetrina', nome: 'Forno Esempio', categoria: 'Panificio', testo: 'Pane casereccio cotto a legna.',
-     //   telefono: '095 000000', whatsapp: '333 0000000', indirizzo: 'Via Roma 1', link: 'https://...',
-     //   foto: 'sponsor/forno.jpg', fino: '2027-03-31' }, */
+     // { posto: 'vetrina', gruppo: 'mangiare', nome: 'Forno Esempio', categoria: 'Panificio',
+     //   testo: 'Pane casereccio cotto a legna.', telefono: '095 000000', whatsapp: '333 0000000',
+     //   indirizzo: 'Via Roma 1', link: 'https://...', foto: 'sponsor/forno.jpg', fino: '2027-03-31',
+     //   offerta: '-10% sui dolci della domenica', offertaFino: '2026-12-20' }, */
   sponsor: [
   ],
   /* Contatto per chi vuole entrare in vetrina: un'email, un numero WhatsApp o un link https.

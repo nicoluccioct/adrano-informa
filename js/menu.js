@@ -28,6 +28,8 @@
       }
     }
     up.classList.toggle('show', scrollY > 900);
+    /* menu "attaccato" in alto: ombra più marcata e fondo velato (vedi .cnav.fissato nello stile) */
+    nav.classList.toggle('fissato', scrollY > 0 && nav.getBoundingClientRect().top <= 0);
   };
   let tick = 0;
   addEventListener('scroll', () => { if (!tick) { tick = 1; requestAnimationFrame(() => { tick = 0; upd(); }); } }, { passive: true });

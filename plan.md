@@ -1,3 +1,56 @@
+# Piano 9: sito più moderno e pensato per vendere gli spazi (fatto il 2026-12-09)
+
+**Fatto, tutte e tre le fasi.** Differenze rispetto al piano:
+- B.3: "Vedi tutte" si apre con una comparsa morbida (dissolvenza + leggero scorrimento) invece di `interpolate-size`, che con `hidden="until-found"` non si può usare: l'elemento nascosto non ha un'altezza da cui partire.
+- B.4: il menu attaccato in alto ha ombra più marcata e fondo velato (sfocato), ma non diventa più sottile: cambiare altezza mentre si scorre farebbe saltare la pagina e il calcolo della sezione attiva.
+- B.5: i numeri allineati non servivano, i numeri di telefono sono già a destra in colonna.
+- C.1: in più, la vetrina mostra tutte le attività (non più massimo 4) in un ordine che cambia a ogni visita; nella mappa `?spazi` restano 4 posti liberi di esempio.
+- C.6: i clic di "Cerca nel portale" su uno sponsor contano anche loro (azione "Ricerca").
+- In più: link "Come funziona" accanto a Contattaci nella vetrina.
+- Ancora da te: il contatto per "Contattaci" (`contattoSponsor` in `js/dati.js`), i prezzi, l'account Plausible quando il sito sarà sul dominio.
+
+
+Obiettivo chiarito il 2026-12-09: AdranoInforma è un misto tra servizi e commerciale. I servizi portano il traffico; **lo scopo vero è vendere spazi pubblicitari** alle aziende locali, **senza niente di invadente**. In più, un tocco moderno.
+Sempre sul ramo di prova. Le tre fasi si possono approvare anche separatamente.
+
+**Regole fisse per la pubblicità** (valgono per tutte le fasi):
+- niente popup, video che partono da soli, caroselli che girano da soli, banner sopra "Oggi";
+- ogni spazio è scritto "Sponsor"; i link degli sponsor hanno `rel="sponsored"` (Google lo chiede per i link pagati, altrimenti il sito rischia di essere penalizzato nelle ricerche);
+- mai vicino a emergenze, Allerta Etna e numeri utili;
+- le informazioni di servizio restano verificate e con la fonte: è quello che porta le persone, e quindi dà valore agli spazi.
+
+## Fase A: qualità (i 5 punti della revisione)
+1. **"Vedi tutte" trovabile con Cerca nella pagina**: le farmacie e le scuole in più usano `hidden="until-found"` invece di `display:none`; se il browser le mostra durante una ricerca, il pulsante si aggiorna. Su Safari, che non lo supporta ancora, la lista si vede intera (`js/pagina.js`, `css/stile.css`).
+2. **Movimento ridotto fatto bene**: tolgo la regola che spegne tutte le transizioni; i movimenti (schede che si alzano, scorrimento morbido) partono solo per chi non ha chiesto meno animazioni, mentre i cambi di colore restano (`css/stile.css`).
+3. **`<meta name="color-scheme" content="light dark">`** nell'`<head>`: niente lampo bianco col tema scuro (`index.html`).
+4. **`font-size-adjust: from-font`**: il carattere di riserva occupa lo stesso spazio di quello vero, la pagina "salta" meno mentre carica (`css/stile.css`).
+5. **Pulsanti sponsor con nome**: "Chiama *Forno Esempio*" per chi usa il lettore di schermo (testo nascosto), più `rel="sponsored"` (`js/sponsor.js`).
+6. In più: `tabindex="-1"` sui riquadri e sulle sezioni, così dopo un clic nel menu chi usa la tastiera riparte da lì.
+
+## Fase B: tocco moderno
+1. **Cerca nel portale** (l'idea più utile della bozza): una barra di ricerca in cima a "Oggi". Scrivi "farmacia", "treno", "scuola", "pizza" e vedi subito i risultati: servizi, eventi, luoghi **e attività sponsor**, segnate "Sponsor". Così chi cerca un servizio scopre anche i negozi, senza pubblicità imposta. Tutto nel browser, niente server.
+2. **Comparsa morbida delle schede** mentre scorri (CSS `animation-timeline: view()`, senza JavaScript): le schede salgono leggermente quando entrano nello schermo. Solo nei browser che lo supportano e solo per chi non ha chiesto meno animazioni; altrove le schede ci sono e basta.
+3. **"Vedi tutte" che si apre in modo fluido** invece di scattare (`interpolate-size`, dove supportato).
+4. **Menu che reagisce quando resta attaccato in alto**: più sottile e con un'ombra più marcata dopo l'inizio della pagina, per lasciare più spazio ai contenuti sul telefono.
+5. **Dettagli tipografici**: `text-wrap: pretty` sui paragrafi (niente parole sole a fine riga), numeri di telefono allineati.
+
+## Fase C: spazi che si vendono meglio (senza invadere)
+1. **Rotazione nella fascia**: lo stesso posto si può vendere a più attività; a ogni visita ne compare una diversa, a turno. Più sponsor sullo stesso spazio = più entrate, stessa pulizia della pagina. Niente giri automatici mentre l'utente guarda.
+2. **Vetrina a categorie**: filtri "Mangiare · Comprare · Benessere · Servizi · Professionisti" sopra la vetrina, così la vetrina regge anche 20–30 attività.
+3. **Offerta della settimana**: ogni sponsor può avere una riga "Offerta" con scadenza (es. "-10% sui dolci fino a domenica"). Dà un motivo per tornare sul sito e allo sponsor un risultato da misurare.
+4. **Sponsor dell'evento**: nella sezione Eventi, una riga discreta "Con il sostegno di …" sotto il programma (Natale, feste patronali). È lo spazio più naturale da vendere in paese.
+5. **Pagina "Per le attività"** (link nel piè di pagina, non nel menu): spiega gli spazi con la mappa `?spazi`, cosa contiene ogni formato, le regole (niente pubblicità invadente: è un argomento di vendita) e il pulsante Contattaci. Prezzi solo se me li dai tu.
+6. **Statistiche da mostrare agli sponsor**: preparo i nomi dei clic (Chiama, WhatsApp, Mappa, Sito per ogni sponsor) per uno strumento senza cookie come Plausible. Si attiva quando il sito sarà sul dominio vero: oggi sull'anteprima di Claude non si possono contare.
+
+## Prova e chiusura
+- Prova a 1440, 768, 375 e 320 px, chiaro e scuro, con movimento ridotto attivo e no, con 0 e con 6 sponsor finti (solo nel browser).
+- Controllo con Cerca nella pagina (Ctrl+F) su una farmacia nascosta.
+- `sw.js` alla versione 6, LEGGIMI, scheda wiki e log.
+
+**Mi serve da te:** il contatto per "Contattaci" (fase C.5) ed eventuali prezzi degli spazi; le categorie della vetrina se le vuoi diverse.
+
+---
+
 # Piano 8: servizi nei riquadri e spazi per gli sponsor (approvato e fatto il 2026-12-09, sul ramo di prova)
 
 Differenze rispetto al piano, decise durante il lavoro:

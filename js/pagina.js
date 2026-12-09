@@ -71,18 +71,22 @@
 
   /* --- Numeri del paese, farmacie, luoghi, scuole --- */
   $('locali').innerHTML = D.locali.map(([n, s, u]) => `<div class="row"><div><b>${esc(n)}</b><small>${esc(s)}</small></div>${u ? `<a class="btn" href="${AI.safe(u)}">Sito ufficiale</a>` : '<a class="num" href="tel:112">112</a>'}</div>`).join('');
-  $('farmList').innerHTML = D.farmacie.map(([n, a]) => `<div class="row"><div><b>${esc(n)}</b><small>${esc(a)}</small></div></div>`).join('');
+  /* liste con "Vedi tutte": le prime voci si vedono, le altre stanno in un contenitore hidden="until-found",
+     che il browser apre da solo se cerchi un nome con "Cerca nella pagina" */
+  const apribile = (id, righe) => {
+    const l = $(id), b = document.querySelector(`[data-espandi="${id}"]`), vis = b ? +b.dataset.vis : righe.length;
+    if (!b || righe.length <= vis) { l.innerHTML = righe.join(''); return; }
+    l.innerHTML = righe.slice(0, vis).join('') + `<div class="altre" id="${id}Altre" hidden="until-found">${righe.slice(vis).join('')}</div>`;
+    const box = $(id + 'Altre'), n = righe.length;
+    if (!('onbeforematch' in HTMLElement.prototype)) { box.hidden = false; return; } /* Safari: lista intera, niente pulsante */
+    const scrivi = () => { const chiusa = box.hidden; b.textContent = chiusa ? `Vedi tutte (${n})` : 'Mostra meno'; b.setAttribute('aria-expanded', String(!chiusa)); };
+    b.setAttribute('aria-controls', box.id); b.hidden = false; scrivi();
+    b.onclick = () => { if (box.hidden) box.hidden = false; else box.setAttribute('hidden', 'until-found'); scrivi(); };
+    box.addEventListener('beforematch', () => setTimeout(scrivi)); /* aperta dalla ricerca: aggiorna il pulsante */
+  };
+  apribile('farmList', D.farmacie.map(([n, a]) => `<div class="row"><div><b>${esc(n)}</b><small>${esc(a)}</small></div></div>`));
   $('turList').innerHTML = D.luoghi.map(([n, t, ico]) => `<div class="shop"><span class="ico"><svg aria-hidden="true"><use href="#i-${ico}"/></svg></span><h3>${esc(n)}</h3><p>${esc(t)}</p></div>`).join('');
-  $('scuList').innerHTML = D.scuole.map(([n, a]) => `<div class="row"><div><b>${esc(n)}</b><small>${esc(a)}</small></div></div>`).join('');
-
-  /* --- "Vedi tutte" nei riquadri dei Servizi: mostrano le prime voci, il pulsante apre le altre --- */
-  for (const b of document.querySelectorAll('[data-espandi]')) {
-    const l = $(b.dataset.espandi), n = l.children.length;
-    if (n <= +b.dataset.vis) { l.classList.remove('chiusa'); continue; }
-    const scrivi = () => { const chiusa = l.classList.contains('chiusa'); b.textContent = chiusa ? `Vedi tutte (${n})` : 'Mostra meno'; b.setAttribute('aria-expanded', String(!chiusa)); };
-    b.setAttribute('aria-controls', l.id); b.hidden = false; scrivi();
-    b.onclick = () => { l.classList.toggle('chiusa'); scrivi(); };
-  }
+  apribile('scuList', D.scuole.map(([n, a]) => `<div class="row"><div><b>${esc(n)}</b><small>${esc(a)}</small></div></div>`));
 
   /* --- contenuti iniziali, che l'area amministratore usa come punto di partenza --- */
   const iso = e => e[0] + '-' + String(e[1]).padStart(2, '0') + '-' + String(e[2]).padStart(2, '0');
