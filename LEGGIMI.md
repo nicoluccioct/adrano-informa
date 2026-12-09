@@ -74,3 +74,15 @@ Da fare sul sito vero: provare su un iPhone e un Android veri (Safari e Chrome) 
 - Scuole: Tuttitalia
 - Circumetnea: e656.net e circumetnea.it
 - Allerta Etna: INGV Osservatorio Etneo e Protezione civile Regione Sicilia
+
+## Copia su GitHub
+
+Il progetto è salvato nel repository **privato** https://github.com/nicoluccioct/adrano-informa (ramo `main`).
+Dopo una modifica, per salvarla anche su GitHub, apri il Terminale nella cartella `~/Progetti/AdranoInforma` e lancia:
+
+```bash
+git add -A && git commit -m "Cosa ho cambiato" && git push
+```
+
+`git add -A` prepara tutti i file cambiati, `git commit` li salva nello storico con una frase che li descrive, `git push` li manda su GitHub.
+Il sito su claude.ai si aggiorna a parte, con la pubblicazione dell'artifact.
