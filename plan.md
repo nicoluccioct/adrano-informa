@@ -1,3 +1,22 @@
+# Piano 10: sito online di prova con GitHub Pages (approvato il 2026-12-09: strada A, repository pubblico)
+
+Obiettivo: provare il sito su un indirizzo vero e gratuito, **https://nicoluccioct.github.io/adrano-informa/**, prima di comprare il dominio. Quando ci sarà il dominio, si collega allo stesso sito senza rifare niente.
+
+**Il nodo da decidere:** il repository oggi è **privato**. Con l'account GitHub gratuito, GitHub Pages funziona solo con i repository **pubblici**. Due strade:
+- **A. Rendere pubblico il repository** (gratis). Chiunque potrà leggere il codice e tutti i file, compresi `plan.md` e `LEGGIMI.md` (che parlano anche della strategia sugli sponsor). Ho controllato: dentro non ci sono password, chiavi o dati personali.
+- **B. GitHub Pro** (circa 4 dollari al mese): il repository resta privato, il sito è comunque visibile a tutti.
+
+**Passi (dopo il tuo ok e la scelta A o B):**
+1. Aggiungo `<meta name="robots" content="noindex">` in `index.html` e `per-le-attivita.html`: Google non mette in elenco l'indirizzo di prova github.io (lo toglieremo quando ci sarà il dominio, così Google indicizza quello giusto). Commit su `main` e push.
+2. A: rendo pubblico il repository. B: lo fai tu, attivando GitHub Pro dal sito di GitHub (è un pagamento: non posso farlo io).
+3. Attivo GitHub Pages: ramo `main`, cartella principale.
+4. Aspetto che GitHub pubblichi (1–2 minuti) e controllo il sito online: pagina, ricerca, pagina "Per le attività", telefono, nessun errore.
+
+**Cosa funzionerà su GitHub Pages:** tutte le informazioni, la ricerca, la vetrina, la mappa `?spazi`, l'app installabile sul telefono.
+**Cosa non funzionerà:** forum, bacheca, segnalazioni e area amministratore (usano l'archivio di claude.ai). Compare la scritta "In questa vista il forum condiviso non è disponibile". Funzioneranno con il database (Supabase), passo successivo.
+
+**Dopo, quando compri il dominio:** si aggiunge un file `CNAME` con il nome del dominio e si impostano i record DNS dal pannello del venditore (Aruba, Register.it…). GitHub dà il certificato HTTPS gratis.
+
 # Piano 9: sito più moderno e pensato per vendere gli spazi (fatto il 2026-12-09)
 
 **Fatto, tutte e tre le fasi.** Differenze rispetto al piano:

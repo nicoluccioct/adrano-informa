@@ -60,6 +60,13 @@ Da fare più avanti, con il database: gestione degli sponsor dall'area amministr
 - Forum, bacheca e segnalazioni salvano i messaggi in un archivio condiviso della piattaforma Claude. Per scrivere serve un account Claude e un invito alla pagina.
 - L'area amministratore si apre dal pulsante **Amministra** (lucchetto) nel menu in alto oppure da quello in fondo alla pagina. Entrambi sono visibili solo al proprietario e solo sul sito su claude.ai, non aprendo il file dal computer. Il controllo lo fa la piattaforma Claude, non il file.
 
+## Sito di prova su GitHub Pages
+
+Il sito è online, gratis, all'indirizzo **https://nicoluccioct.github.io/adrano-informa/**. GitHub lo ripubblica da solo a ogni push sul ramo `main` (ci mette 1–2 minuti). Il repository è pubblico: chiunque può leggere i file, quindi **mai scrivere qui dentro password o chiavi**.
+Lì funzionano informazioni, ricerca, vetrina e app sul telefono; forum, bacheca, segnalazioni e area amministratore no, finché non c'è un database.
+Le due pagine hanno `<meta name="robots" content="noindex">`: Google non mette in elenco l'indirizzo di prova. **Quando il sito passa al dominio vero, togli quella riga** da `index.html` e `per-le-attivita.html`.
+Per collegare il dominio: in GitHub, Settings > Pages > Custom domain, scrivi il dominio (GitHub crea il file `CNAME`); poi nel pannello del venditore del dominio imposti i record DNS indicati da GitHub e spunti "Enforce HTTPS".
+
 ## Cosa serve per metterlo online sul tuo dominio
 
 Il file da solo, caricato su un hosting, mostra le pagine ma **non** fa funzionare le parti condivise (forum, messaggi, area amministratore), perché queste oggi usano l'archivio di Claude. Per il sito vero servono:
